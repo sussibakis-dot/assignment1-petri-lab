@@ -1,8 +1,7 @@
 public class Main {
     public static void main(String[] args) {
         Microbe invalidMicrobe = new Microbe("", "E.coli", 500, -3);
-        System.out.println("Invalid input microbe: " + invalidMicrobe);
-        System.out.println();
+        System.out.println("Invalid input microbe: " + invalidMicrobe + "\n");
 
         PetriDish dish = new PetriDish("Dish A", 12);
 
@@ -17,12 +16,9 @@ public class Main {
         System.out.println();
 
         for (int i = 1; i <= 8; i++) {
-            if (i <= 2) {
-                dish.feedAll(20);
-            }
-            int born = dish.tick();
-            int removed = dish.removeDead();
-            System.out.println("--- Step " + i + " (born: " + born + ", removed: " + removed + ") ---");
+            if (i <= 2) dish.feedAll(20);
+            System.out.println("--- Step " + i + " (born: " + dish.tick()
+                    + ", removed: " + dish.removeDead() + ") ---");
             dish.printReport();
             System.out.println();
         }
